@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Earbirding HTML Generator - Strict Mode</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
+        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { margin-top: 20px; padding: 10px 20px; font-size: 16px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 4px; width: 100%;}
+        button:hover { background-color: #45a049; }
+        textarea { width: 100%; height: 250px; margin-top: 20px; font-family: monospace; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; background-color: #f4f4f4;}
+        .section-header { margin-top: 20px; padding-bottom: 5px; border-bottom: 1px solid #ddd; color: #333; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Earbirding HTML Generator (Strict Mode)</h2>
+    <p style="font-size: 12px; color: #666;">Paste exact URLs and text. No auto-formatting applied.</p>
+
+    <div class="section-header">Xeno-Canto Data</div>
+    <label>XC ID (Text only, e.g., XC1195437):</label>
+    <input type="text" id="xcId" placeholder="XC1195437">
+
+    <label>XC Observation URL:</label>
+    <input type="text" id="xcObsUrl" placeholder="https://xeno-canto.org/1195437">
+
+    <label>Spectrogram Image URL:</label>
+    <input type="text" id="xcImgUrl" placeholder="https://xeno-canto.org/sounds/spectrograms/...">
+
+    <div class="section-header">Macaulay Library Data</div>
+    <label>ML ID (Text only, e.g., ML667894127):</label>
+    <input type="text" id="mlId" placeholder="ML667894127">
+
+    <label>ML Observation URL:</label>
+    <input type="text" id="mlUrl" placeholder="https://macaulaylibrary.org/asset/...">
+
+    <div class="section-header">Bird & Observer Details</div>
+    <label>Common Name:</label>
+    <input type="text" id="speciesName" placeholder="Light-vented Bulbul">
+
+    <label>Scientific Name:</label>
+    <input type="text" id="sciName" placeholder="Pycnonotus sinensis">
+
+    <label>Location (For XC):</label>
+    <input type="text" id="location" placeholder="Shanghai Zoo, Shanghai Shi, China">
+
+    <label>Recordist (For XC):</label>
+    <input type="text" id="recordist" placeholder="Bo Shunqi 薄顺奇">
+
+    <label>Date (For XC):</label>
+    <input type="text" id="date" placeholder="7 Nov 2026">
+
+    <button onclick="generateHTML()">Generate & Copy HTML</button>
+
+    <label>Generated Code (Paste into iNaturalist):</label>
+    <textarea id="output" readonly placeholder="Your generated code will appear here..."></textarea>
+</div>
+
+<script>
+    function generateHTML() {
+        // Fetch all values exactly as typed
+        const xcId = document.getElementById('xcId').value.trim();
+        const xcObsUrl = document.getElementById('xcObsUrl').value.trim();
+        const xcImgUrl = document.getElementById('xcImgUrl').value.trim();
+
+        const mlId = document.getElementById('mlId').value.trim();
+        const mlUrl = document.getElementById('mlUrl').value.trim();
+
+        const speciesName = document.getElementById('speciesName').value.trim();
+        const sciName = document.getElementById('sciName').value.trim();
+        const location = document.getElementById('location').value.trim();
+        const recordist = document.getElementById('recordist').value.trim();
+        const date = document.getElementById('date').value.trim();
+
+        // Construct the HTML string using exact pasted data
+        const htmlOutput = `This identification was made after comparison of spectrogram features and auditory assessment against reference recordings including:<br><br>
+<figure>
+  <img src="${xcImgUrl}" alt="Spectrogram of ${xcId}">
+  <figcaption><a href="${xcObsUrl}">${xcId}</a>: <b>${speciesName}</b> <i>(${sciName})</i> recorded in ${location} by ${recordist} on ${date}<br></figcaption>
+</figure>
+<br><a href="${mlUrl}">${mlId}</a>: <b>${speciesName}</b> <i>(${sciName})</i> recorded in ${location}<br>
+<hr>
+<i>Others may interpret the spectrogram and recorded sounds differently. This recording was found via the <a href="https://www.inaturalist.org/projects/earbirding-east-asia">Earbirding East Asia</a> project search.</i>`;
+
+        // Output the result
+        const outputBox = document.getElementById('output');
+        outputBox.value = htmlOutput;
+
+        // Select and copy
+        outputBox.select();
+        document.execCommand("copy");
+
+        // Visual feedback
+        const btn = document.querySelector('button');
+        const originalText = btn.innerText;
+        btn.innerText = "Copied to Clipboard!";
+        btn.style.backgroundColor = "#2196F3";
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.backgroundColor = "#4CAF50";
+        }, 2000);
+    }
+</script>
+</body>
+</html>
