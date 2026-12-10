@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Earbirding HTML Generator - Strict Mode</title>
+    <title>Earbirding HTML Generator - Independent Data</title>
     <style>
         body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; background-color: #f9f9f9; }
         .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
@@ -16,41 +16,50 @@
 <body>
 
 <div class="container">
-    <h2>Earbirding HTML Generator (Strict Mode)</h2>
-    <p style="font-size: 12px; color: #666;">Paste exact URLs and text. No auto-formatting applied.</p>
+    <h2>Earbirding HTML Generator (Independent Data)</h2>
+    <p style="font-size: 12px; color: #666;">Paste exact URLs and text. Platforms are independent.</p>
 
     <div class="section-header">Xeno-Canto Data</div>
-    <label>XC ID (Text only, e.g., XC1195437):</label>
+    <label>XC ID:</label>
     <input type="text" id="xcId" placeholder="XC1195437">
 
     <label>XC Observation URL:</label>
-    <input type="text" id="xcObsUrl" placeholder="https://xeno-canto.org/1195437">
+    <input type="text" id="xcObsUrl" placeholder="https://xeno-canto.org/...">
 
-    <label>Spectrogram Image URL:</label>
+    <label>XC Spectrogram Image URL:</label>
     <input type="text" id="xcImgUrl" placeholder="https://xeno-canto.org/sounds/spectrograms/...">
 
+    <label>XC Location:</label>
+    <input type="text" id="xcLocation" placeholder="Shanghai Zoo, Shanghai Shi, China">
+
+    <label>XC Recordist:</label>
+    <input type="text" id="xcRecordist" placeholder="Bo Shunqi 薄顺奇">
+
+    <label>XC Date:</label>
+    <input type="text" id="xcDate" placeholder="7 Nov 2026">
+
     <div class="section-header">Macaulay Library Data</div>
-    <label>ML ID (Text only, e.g., ML667894127):</label>
+    <label>ML ID:</label>
     <input type="text" id="mlId" placeholder="ML667894127">
 
     <label>ML Observation URL:</label>
     <input type="text" id="mlUrl" placeholder="https://macaulaylibrary.org/asset/...">
 
-    <div class="section-header">Bird & Observer Details</div>
+    <label>ML Location:</label>
+    <input type="text" id="mlLocation" placeholder="Zhejiang, China">
+
+    <label>ML Recordist:</label>
+    <input type="text" id="mlRecordist" placeholder="Anonymous">
+
+    <label>ML Date:</label>
+    <input type="text" id="mlDate" placeholder="25 Jul 2025">
+
+    <div class="section-header">Bird Details (Shared)</div>
     <label>Common Name:</label>
     <input type="text" id="speciesName" placeholder="Light-vented Bulbul">
 
     <label>Scientific Name:</label>
     <input type="text" id="sciName" placeholder="Pycnonotus sinensis">
-
-    <label>Location (For XC):</label>
-    <input type="text" id="location" placeholder="Shanghai Zoo, Shanghai Shi, China">
-
-    <label>Recordist (For XC):</label>
-    <input type="text" id="recordist" placeholder="Bo Shunqi 薄顺奇">
-
-    <label>Date (For XC):</label>
-    <input type="text" id="date" placeholder="7 Nov 2026">
 
     <button onclick="generateHTML()">Generate & Copy HTML</button>
 
@@ -60,27 +69,32 @@
 
 <script>
     function generateHTML() {
-        // Fetch all values exactly as typed
+        // Fetch XC values
         const xcId = document.getElementById('xcId').value.trim();
         const xcObsUrl = document.getElementById('xcObsUrl').value.trim();
         const xcImgUrl = document.getElementById('xcImgUrl').value.trim();
+        const xcLocation = document.getElementById('xcLocation').value.trim();
+        const xcRecordist = document.getElementById('xcRecordist').value.trim();
+        const xcDate = document.getElementById('xcDate').value.trim();
 
+        // Fetch ML values
         const mlId = document.getElementById('mlId').value.trim();
         const mlUrl = document.getElementById('mlUrl').value.trim();
+        const mlLocation = document.getElementById('mlLocation').value.trim();
+        const mlRecordist = document.getElementById('mlRecordist').value.trim();
+        const mlDate = document.getElementById('mlDate').value.trim();
 
+        // Fetch Shared values
         const speciesName = document.getElementById('speciesName').value.trim();
         const sciName = document.getElementById('sciName').value.trim();
-        const location = document.getElementById('location').value.trim();
-        const recordist = document.getElementById('recordist').value.trim();
-        const date = document.getElementById('date').value.trim();
 
         // Construct the HTML string using exact pasted data
         const htmlOutput = `This identification was made after comparison of spectrogram features and auditory assessment against reference recordings including:<br><br>
 <figure>
   <img src="${xcImgUrl}" alt="Spectrogram of ${xcId}">
-  <figcaption><a href="${xcObsUrl}">${xcId}</a>: <b>${speciesName}</b> <i>(${sciName})</i> recorded in ${location} by ${recordist} on ${date}<br></figcaption>
+  <figcaption><a href="${xcObsUrl}">${xcId}</a>: <b>${speciesName}</b> <i>(${sciName})</i> recorded in ${xcLocation} by ${xcRecordist} on ${xcDate}<br></figcaption>
 </figure>
-<br><a href="${mlUrl}">${mlId}</a>: <b>${speciesName}</b> <i>(${sciName})</i> recorded in ${location}<br>
+<br><a href="${mlUrl}">${mlId}</a>: <b>${speciesName}</b> <i>(${sciName})</i> recorded in ${mlLocation} by ${mlRecordist} on ${mlDate}<br>
 <hr>
 <i>Others may interpret the spectrogram and recorded sounds differently.</i>`;
 
