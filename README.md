@@ -10,7 +10,7 @@ The goal of this project is to make sound-based identification easier and a more
 ## What's in this Repository?
 
 *   **`Earbirding_HTML_Generator.html`**: A simple, browser-based tool that generates standardized HTML citation blocks. It formats your spectrogram images, reference links (Xeno-Canto and Macaulay Library), species names, and locations into a clean, professional comment for iNaturalist.
-*   **Reference Spreadsheet (In Development)**: A growing database of verified reference recordings for birds in the East Asian flyway, providing direct links to both Macaulay Library and Xeno-Canto. 
+*   **Reference Spreadsheet (In Development)**: Evolving list of reference recordings for birds in the East Asian flyway, providing direct links to both Macaulay Library and Xeno-Canto and short descriptions. 
 
 ## How to Use the HTML Generator
 
