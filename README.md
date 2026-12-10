@@ -1,9 +1,3 @@
-Here is a clean, professional, and welcoming `README.md` for your GitHub repository. It mirrors the tone of your iNaturalist project while clearly explaining what the tools are for and how to use them.
-
-You can copy and paste this directly into the `README.md` file on your GitHub repository.
-
-***
-
 # Earbirding East Asia: Tools & Methodology
 
 Welcome to the tools repository for the **[Earbirding East Asia](https://www.inaturalist.org/projects/earbirding-east-asia)** project on iNaturalist.
