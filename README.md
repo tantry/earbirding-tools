@@ -2,7 +2,7 @@
 
 Welcome to the tools repository for the **[Earbirding East Asia](https://www.inaturalist.org/projects/earbirding-east-asia)** project on iNaturalist.
 
-This repository contains the resources, templates, and reference databases used to standardize and streamline sound-based bird identification across the East Asian flyway system. 
+This repository contains some resoutces useful when doing sound-based bird identification, in particular the East Asia region. 
 
 ## Purpose
 The goal of this project is to make sound-based identification easier and a more popular part of birding. To ensure data integrity, we rely on objective, spectrogram-based comparisons rather than just auditory impressions. These tools are designed to make that rigorous methodology faster and easier for every contributor.
