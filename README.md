@@ -9,8 +9,8 @@ The goal of this project is to make sound-based identification easier and a more
 
 ## What's in this Repository?
 
-*   **`Earbirding_HTML_Generator.html`**: A simple, browser-based tool that generates standardized HTML citation blocks. It formats your spectrogram images, reference links (Xeno-Canto and Macaulay Library), species names, and locations into a clean, professional comment for iNaturalist.
-*   **Reference Spreadsheet (In Development)**: Evolving list of reference recordings for birds in the East Asian flyway, providing direct links to both Macaulay Library and Xeno-Canto and short descriptions.
+*   **[Earbirding Comment Generator](https://tantry.github.io/earbirding-tools/earbird_e-asia_generator.html)**: A simple, browser-based tool that generates standardized HTML citation blocks. It formats your spectrogram images, reference links (Xeno-Canto and Macaulay Library), species names, and locations into a clean, professional comment for iNaturalist. Access it from the page, or download the file from [https://github.com/tantry/earbirding-tools/blob/main/earbird_e-asia_generator.html](https://github.com/tantry/earbirding-tools/blob/main/earbird_e-asia_generator.html) to run locally offline. *(Requires your own Xeno-Canto API key for the auto-fill feature; your key stays stored locally in your browser regardless of how you open the tool.)*
+*   **[Reference Google Spreadsheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vTspNMEK6uuPShUcEoMH8NnYBZE2jb5dhxu01wWBe-pU2RkJDsVnkoDiLLo5F82jPpFu-1qbQMSS02d/pubhtml) (In constant development)**: Evolving list of reference recordings for birds in the East Asian flyway, providing direct links to both Macaulay Library and Xeno-Canto and short descriptions.
 *   **[Bioacoustics & Spectrogram Reference Guide](./bioacoustics-linux-reference.md)**: Quick reference for reading fundamental (`F₀`) vs. peak (`Fₚ`) frequencies, spotting harmonic ladders vs. MP3 compression artifacts, and typing standard bioacoustic symbols on Linux.
 
 
