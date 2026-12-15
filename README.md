@@ -2,7 +2,7 @@
 
 Welcome to the tools repository for the **[Earbirding East Asia](https://www.inaturalist.org/projects/earbirding-east-asia)** project on iNaturalist.
 
-This repository contains some resoutces useful when doing sound-based bird identification, in particular the East Asia region. 
+This repository contains some resources for sound-based bird identification with a particular focus on the East Asia region. 
 
 ## Purpose
 The goal of this project is to make sound-based identification easier and a more popular part of birding. To ensure data integrity, we rely on objective, spectrogram-based comparisons rather than just auditory impressions. These tools are designed to make that rigorous methodology faster and easier for every contributor.
@@ -10,7 +10,9 @@ The goal of this project is to make sound-based identification easier and a more
 ## What's in this Repository?
 
 *   **`Earbirding_HTML_Generator.html`**: A simple, browser-based tool that generates standardized HTML citation blocks. It formats your spectrogram images, reference links (Xeno-Canto and Macaulay Library), species names, and locations into a clean, professional comment for iNaturalist.
-*   **Reference Spreadsheet (In Development)**: Evolving list of reference recordings for birds in the East Asian flyway, providing direct links to both Macaulay Library and Xeno-Canto and short descriptions. 
+*   **Reference Spreadsheet (In Development)**: Evolving list of reference recordings for birds in the East Asian flyway, providing direct links to both Macaulay Library and Xeno-Canto and short descriptions.
+*   **[Bioacoustics & Spectrogram Reference Guide](./bioacoustics-linux-reference.md)**: Quick reference for reading fundamental (`F₀`) vs. peak (`Fₚ`) frequencies, spotting harmonic ladders vs. MP3 compression artifacts, and typing standard bioacoustic symbols on Linux.
+
 
 ## How to Use the HTML Generator
 
