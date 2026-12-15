@@ -101,7 +101,7 @@
     };
 
     function clearAllFields() {
-        var ids = ['xcId','xcObsUrl','xcImgUrl','xcLocation','xcRecordist','xcDate','mlId','mlUrl','mlLocation','mlRecordist','mlDate','speciesName','sciName','freqNote''output'];
+        var ids = ['xcId','xcObsUrl','xcImgUrl','xcLocation','xcRecordist','xcDate','mlId','mlUrl','mlLocation','mlRecordist','mlDate','speciesName','sciName','freqNote','output'];
         ids.forEach(function(id) { document.getElementById(id).value = ''; });
         document.getElementById('fetchStatus').innerText = '';
         document.getElementById('preview').innerHTML = '<span style="color: #999; font-size: 13px;">Preview will appear here after you click Generate...</span>';
@@ -131,7 +131,8 @@
             var data = await res.json();
             if (data.recordings && data.recordings.length > 0) {
                 var r = data.recordings[0];
-                document.getElementById('xcImgUrl').value = (r.sono && r.sono.med) ? "https:" + r.sono.med : "";
+		var medSono = (r.sono && r.sono.med) ? r.sono.med : "";
+		document.getElementById('xcImgUrl').value = medSono ? (medSono.startsWith("http") ? medSono : "https:" + medSono) : "";
                 document.getElementById('xcLocation').value = [r.loc, r.cnt].filter(Boolean).join(", ");
                 document.getElementById('xcRecordist').value = r.rec || "";
                 document.getElementById('xcDate').value = r.date || "";
