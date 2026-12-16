@@ -6,7 +6,7 @@ Browser-based resources for objective, spectrogram-driven bird identification in
 
 *Bookmark both pages for quick access during field and desktop identification:*
 
-*   **[Earbirding Comment Generator](https://github.io](https://tantry.github.io/earbirding-tools/earbird_e-asia_generator.html))**: Generates formatted HTML citation blocks with spectrogram details and direct reference links for iNaturalist comments.
+*   **[Earbirding Comment Generator](https://tantry.github.io/earbirding-tools/earbird_e-asia_generator.html)**: Generates formatted HTML citation blocks with spectrogram details and direct reference links for iNaturalist comments.
   (Requires your personal Xeno-canto API key / stored in your browser cache on your PC. **Keep your API key private—-never share it!**). 
 *   **[Species Frequency & Harmonics Reference](https://tantry.github.io/earbirding-tools/earbird_e-asia_reference.html)**: Searchable reference table of fundamental (`F₀`) and peak (`Fₚ`) frequency ranges and harmonic structure notes across East Asian bird taxa.
 
