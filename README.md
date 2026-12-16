@@ -26,6 +26,6 @@ Browser-based resources for objective, spectrogram-driven bird identification in
 
 ## Contributing
 
-Suggestions, bug reports, and new species data are always welcome—please open an Issue in this repository or reach out via the iNaturalist project.
+Suggestions, bug reports, and new species data are always welcome—please open an Issue in this repository or reach out via the iNaturalist project to @nezlei (owner) or @bushgrad (admin).
 
 **73s**
