@@ -13,10 +13,11 @@ Browser-based resources for objective, spectrogram-driven bird identification in
 
 ## Methodology & Guides
 
-1.  **Analyze the Spectrogram:** Compare spectrogram patterns and frequency ranges against verified reference recordings rather than relying solely on auditory impressions. At the date of writing, the iNaturalist platform does not display a spectrogram when observations include audio records. To follow the recommended methodology, we recommend installing the **iNatSpectro Browser Addon**. Addons are available for [Chrome/Chromium-based](https://chromewebstore.google.com/detail/inatspectro/dkcpffpppiggohlejjcoafbhhdcmnapc) and [Firefox](https://addons.mozilla.org/en-GB/firefox/addon/inatspectro/) browsers.
-2.  **Read Spectral Features:** See the **[Bioacoustics & Spectrogram Reference Guide](./bioacoustics-linux-reference.md)** for measuring `F₀` vs. `Fₚ`, spotting harmonic ladders vs. MP3 compression artifacts, and typing bioacoustic symbols on Linux.
-3.  **Cite Your Sources:** Paste exact observation URLs from Xeno-canto and the Macaulay Library into the Comment Generator to leave a transparent verification trail.
-4.  **Clarify Media Type:** When agreeing with multi-media observations on iNaturalist, explicitly state whether you verified the *audio* or the *photo*.
+1.  **Analyze the Spectrogram:** Compare spectrogram patterns and frequency ranges against verified reference recordings rather than relying solely on auditory impressions. If the iNaturalist platform does not display a spectrogram we recommend installing the **iNatSpectro Browser Addon**: [Chrome/Chromium-based](https://chromewebstore.google.com/detail/inatspectro/dkcpffpppiggohlejjcoafbhhdcmnapc) and [Firefox](https://addons.mozilla.org/en-GB/firefox/addon/inatspectro/) browsers.
+
+4.  **Read Spectral Features:** See the **[Bioacoustics & Spectrogram Reference Guide](./bioacoustics-linux-reference.md)** for measuring `F₀` vs. `Fₚ`, spotting harmonic ladders vs. MP3 compression artifacts, and typing bioacoustic symbols on Linux.
+5.  **Cite Your Sources:** Paste exact observation URLs from Xeno-canto and the Macaulay Library into the Comment Generator to leave a transparent verification trail.
+6.  **Clarify Media Type:** When agreeing with multi-media observations on iNaturalist, explicitly state whether you verified the *audio* or the *photo*.
 
 ## Additional Links & Verification Sources
 
