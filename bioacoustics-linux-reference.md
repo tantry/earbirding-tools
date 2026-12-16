@@ -111,36 +111,27 @@ Because each step adds `1 × F₀`, **the vertical gap between adjacent simultan
 | **Call with nonlinear subharmonics** | `F₀ = 4.0 kHz (3.5–4.5 kHz; subharmonics present)` |
 
 
+---
+
 ## 5. Sources & Verification Bibliography
 
-All fundamental frequency (F₀), peak frequency (Fₚ), bandwidth, and harmonic structure entries in the Species Frequency & Harmonics Reference table are synthesized from verified regional audio archives, standard East Asian ornithological handbooks, and peer-reviewed bioacoustic literature. Any measurement in the table can be independently verified against the primary sound archives and references below:
+All fundamental frequency (`F₀`), peak frequency (`Fₚ`), bandwidth, and harmonic structure entries in the **Species Frequency & Harmonics Reference** table are synthesized from verified regional audio archives, East Asian ornithological handbooks, and peer-reviewed bioacoustic literature.
 
-**Primary Verified Sound & Spectrogram Archives**
+### Primary Verified Sound & Spectrogram Archives
+* **Macaulay Library (Cornell Lab of Ornithology):** Primary archive for uncompressed `.wav` and high-bitrate recordings across South Korea, Taiwan, Japan, and mainland East Asia, analyzed via Raven Lite / Raven Pro spectrogram displays (`macaulaylibrary.org`).
+* **Xeno-canto Foundation:** Community-curated global wildlife sound archive used to cross-check geographic subspecies variations (`H. c. borealis`, `L. s. bentet`, `O. s. hambroecki`, `D. a. braunianus`, `S. n. yamadae`) and compare `.wav` vs. `.mp3` spectral attenuation (`xeno-canto.org`).
+* **Birds of the World (Cornell Lab of Ornithology):** Species-level vocalization accounts, call-type classifications (contact, flight, alarm, territorial song, mechanical drumming), and behavioral context (`birdsoftheworld.org`).
 
-• Macaulay Library (Cornell Lab of Ornithology): Primary archive for uncompressed .wav and high-bitrate recordings across South Korea, Taiwan, Japan, and mainland East Asia, analyzed via Raven Lite / Raven Pro spectrogram displays (https://www.macaulaylibrary.org/).
+### East Asian & Regional Ornithological Handbooks
+* **Brazil, M. (2009):** *Birds of East Asia: China, Taiwan, Korea, Japan, and Russia*. Princeton University Press. (Baseline vocalization descriptions and taxonomic scope across the East Asian flyway.)
+* **Lee, W.-S., Koo, T.-H., & Park, J.-Y. (2000 / 2014):** *A Field Guide to the Birds of Korea*. LG Evergreen Foundation. (Korean resident, winter visitor, and passage migrant call-type reference.)
+* **Severinghaus, L. L., Ding, T.-S., Fang, W.-H., Lin, W.-H., Tsai, M.-C., & Yen, C.-W. (2012):** *The Avifauna of Taiwan* (2nd ed.). Forestry Bureau, Council of Agriculture, Executive Yuan, Taiwan. (Vocalization profiles for Taiwan endemics and endemic subspecies, including *Arborophila crudigularis*, *Bambusicola sonorivox*, *Heterophasia auricularis*, *Liocichla steerii*, *Locustella alishanensis*, *Myophonus insularis*, *Pnoepyga formosana*, *Pomatorhinus musicus*, *Regulus goodfellowi*, *Dicrurus aeneus braunianus*, *Otus spilocephalus hambroecki*, and *Strix nivicolum yamadae*.)
+* **del Hoyo, J., Elliott, A., Sargatal, J., Christie, D. A., & de Juana, E. (Eds.):** *Handbook of the Birds of the World* (Vols. 1–16). Lynx Edicions. (Comprehensive family- and species-level voice summaries.)
 
-• Xeno-canto Foundation: Community-curated global wildlife sound archive used to cross-check geographic subspecies variations (H. c. borealis, L. s. bentet, O. s. hambroecki, D. a. braunianus, S. n. yamadae) and compare .wav vs. .mp3 spectral attenuation (https://xeno-canto.org/).
+### Bioacoustics, Spectral Analysis & Nonlinear Phenomena Literature
+* **Marler, P., & Slabbekoorn, H. (Eds.) (2004):** *Nature's Music: The Science of Birdsong*. Elsevier Academic Press. (Syrinx acoustics, harmonic overtone generation, frequency modulation, and source-filter vocal tract mechanics.)
+* **Catchpole, C. K., & Slater, P. J. B. (2008):** *Bird Song: Biological Themes and Variations* (2nd ed.). Cambridge University Press. (Fundamental frequency vs. harmonic suppression in oscine passerines.)
+* **Pieplow, N. (2017 / 2019):** *Peterson Field Guide to Bird Sounds of Eastern / Western North America*. Houghton Mifflin Harcourt. (Standardized visual spectrogram taxonomy: pure whistles, harmonic stacks, nasal timbres, broadband clicks, and rapid frequency-modulated trills.)
+* **Fitch, W. T., Neubauer, J., & Herzel, H. (2002):** Calls out of chaos: the adaptive significance of nonlinear phenomena in mammalian vocal production. *Animal Behaviour*, 63(3), 407–418; and **Wilden, I., Herzel, H., Peters, G., & Tembrock, G. (1998):** Subharmonics, biphonation, and deterministic chaos in mammal vocalization. *Bioacoustics*, 9(3), 171–196. (Acoustic framework for identifying subharmonics `F₀/2` vs. true harmonic ladders.)
+* **Taichikato:** *Spectral Analysis of Vocalization* (iNaturalist Journal Guide: `inaturalist.org/journal/taichikato/140583-spectral-analysis-of-vocalization-text-in-japanese`). (Practical field methodology for reading sonograms on iNaturalist.)
 
-• Birds of the World (Cornell Lab of Ornithology): Species-level vocalization accounts, call-type classifications (contact, flight, alarm, territorial song, mechanical drumming), and behavioral context (https://birdsoftheworld.org/).
-
-**East Asian & Regional Ornithological Handbooks**
-
-• Brazil, M. (2009). Birds of East Asia: China, Taiwan, Korea, Japan, and Russia. Princeton University Press. (Baseline vocalization descriptions and taxonomic scope across the East Asian flyway).
-
-• Lee, W.-S., Koo, T.-H., & Park, J.-Y. (2000 / 2014). A Field Guide to the Birds of Korea. LG Evergreen Foundation. (Korean resident, winter visitor, and passage migrant call-type reference).
-
-• Severinghaus, L. L., Ding, T.-S., Fang, W.-H., Lin, W.-H., Tsai, M.-C., & Yen, C.-W. (2012). The Avifauna of Taiwan (2nd ed.). Forestry Bureau, Council of Agriculture, Executive Yuan, Taiwan. (Vocalization profiles for Taiwan endemics and endemic subspecies, including Arborophila crudigularis, Bambusicola sonorivox, Heterophasia auricularis, Liocichla steerii, Locustella alishanensis, Myophonus insularis, Pnoepyga formosana, Pomatorhinus musicus, Regulus goodfellowi, Dicrurus aeneus braunianus, Otus spilocephalus hambroecki, and Strix nivicolum yamadae).
-
-• del Hoyo, J., Elliott, A., Sargatal, J., Christie, D. A., & de Juana, E. (Eds.). Handbook of the Birds of the World (Vols. 1–16). Lynx Edicions. (Comprehensive family- and species-level voice summaries).
-
-**Bioacoustics, Spectral Analysis & Nonlinear Phenomena Literature**
-
-• Marler, P., & Slabbekoorn, H. (Eds.). (2004). Nature's Music: The Science of Birdsong. Elsevier Academic Press. (Syrinx acoustics, harmonic overtone generation, frequency modulation, and source-filter vocal tract mechanics).
-
-• Catchpole, C. K., & Slater, P. J. B. (2008). Bird Song: Biological Themes and Variations (2nd ed.). Cambridge University Press. (Fundamental frequency vs. harmonic suppression in oscine passerines).
-
-• Pieplow, N. (2017 / 2019). Peterson Field Guide to Bird Sounds of Eastern / Western North America. Houghton Mifflin Harcourt. (Standardized visual spectrogram taxonomy: pure whistles, harmonic stacks, nasal timbres, broadband clicks, and rapid frequency-modulated trills).
-
-• Fitch, W. T., Neubauer, J., & Herzel, H. (2002). Calls out of chaos: the adaptive significance of nonlinear phenomena in mammalian vocal production. Animal Behaviour, 63(3), 407–418; and Wilden, I., Herzel, H., Peters, G., & Tembrock, G. (1998). Subharmonics, biphonation, and deterministic chaos in mammal vocalization. Bioacoustics, 9(3), 171–196. (Acoustic framework for identifying subharmonics F₀/2 vs. true harmonic ladders).
-
-• Taichikato. Spectral Analysis of Vocalization (iNaturalist Journal Guide: https://www.inaturalist.org/journal/taichikato/140583-spectral-analysis-of-vocalization-text-in-japanese). (Practical field methodology for reading sonograms on iNaturalist).
