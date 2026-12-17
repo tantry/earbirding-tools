@@ -29,16 +29,16 @@ Browser-based resources for objective, spectrogram-driven bird identification in
 
 *Maintainer & continuity notes for editors, collaborators, and AI assistants:*
 
-### 4.1 Master Working Spreadsheet (Single Source of Truth)
+### 4.1. Master Working Spreadsheet (Single Source of Truth)
 * All species rows, reference audio links (`[XC]` / `[ML]`), and hover-over acoustic notes (`Freq_kHz` in Column C and `Harmonics` in Column D) live inside a private Google Sheet shared exclusively with project editors.
 * Whenever new taxa or vocal descriptions are sourced and verified, they are added directly to this working spreadsheet.
 
-### 4.2 Generating Public HTML Snapshots
+### 4.2. Generating Public HTML Snapshots
 * The spreadsheet contains a container-bound Google Apps Script (`exportSearchableHTML`) wired to an in-sheet **Export HTML** button (also runnable via **Extensions → Apps Script**).
 * Clicking the button compiles the active sheet—preserving rich-text hyperlinks, formulas, italics, and hover notes—into a standalone HTML file (`earbird_e-asia_reference.html`) saved to the editor's Google Drive.
 * That file is uploaded to this repository to update the live searchable reference page.
 
-### 4.3 Offline Backups & Replication
+### 4.3. Offline Backups & Replication
 * Periodic offline backups (`.xlsx` and `.gs` exports) are stored locally rather than in the public repository so the live HTML snapshot remains the sole public reference.
 * Anyone interested in replicating the spreadsheet generator or contributing new species data is welcome to open an **Issue** or reach out to the maintainers or via the iNaturalist project, @nezlei (owner) or @bushgrad (admin)
 
