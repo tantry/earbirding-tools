@@ -23,7 +23,7 @@ Browser-based resources for objective, spectrogram-driven bird identification in
 
 *   **[Taichikato's Guide to Spectral Analysis](https://www.inaturalist.org/journal/taichikato/140583-spectral-analysis-of-vocalization-text-in-japanese)**: Foundational visual guide to reading bird vocalization spectrograms on iNaturalist.
 *   **[Xeno-canto API Documentation](https://xeno-canto.org/explore/api)**: Instructions for generating your personal API key.
-*   **[Full Bioacoustic & Ornithological Bibliography](./bioacoustics-linux-reference#5-sources--verification-bibliography.md)**: Complete list of regional handbooks, bioacoustic monographs, and verified sound archives used to compile and cross-check every frequency range and harmonic description in the species reference table.
+*   **[Full Bioacoustic & Ornithological Bibliography](./bioacoustics-linux-reference.md#5-sources--verification-bibliography)**: Complete list of regional handbooks, bioacoustic monographs, and verified sound archives used to compile and cross-check every frequency range and harmonic description in the species reference table.
 
 ## 4. Project Architecture & Workflow
 
