@@ -97,7 +97,47 @@ Because each step adds `1 × F₀`, **the vertical gap between adjacent simultan
 
 ---
 
-## 4. Standard Notation & Spreadsheet Formatting
+## 4. Quick Field Guide: How to Spot $F_0$ vs. $F_p$ (Single Line vs. Ladder)
+
+When reading a bird spectrogram, you will run into three basic visual shapes. Use these rules to find the **Fundamental Frequency ($F_0$)** and **Peak Frequency ($F_p$)** without doing complicated math.
+
+---
+
+### 1. The Single Clean Line (Pure Whistle)
+* **What it looks like:** One lone, crisp horizontal or curved trace with empty space above it (no stacked bars).
+* **Examples:** *Phylloscopus soror* (Alström's Warbler), *Brachypteryx leucophris* (Lesser Shortwing song).
+* **How to read it:**
+  * **Bottom line = $F_0$:** Even when there is no ladder above it, that single visible trace *is* the fundamental frequency ($F_0$). The bird's vocal tract simply filtered out the upper overtones.
+  * **$F_0 = F_p$:** Because 100% of the sound energy sits in that single trace, the fundamental frequency and peak frequency are the exact same number.
+
+---
+
+### 2. The Harmonic Stack ("Equal-Step Wooden Ladder")
+* **What it looks like:** Multiple parallel horizontal or curved bars stacked vertically on top of each other.
+* **Examples:** *Urocissa erythroryncha* (Red-billed Blue Magpie), *Phasianus colchicus* (Ring-necked Pheasant), crows, and pigeons.
+* **How to read it:**
+  * **Bottom rung = $F_0$:** The lowest bar in the stack is always $F_0$.
+  * **Brightest/darkest rung = $F_p$:** Look for the rung that glows brightest (or looks darkest on a white background)—that is where the loudest energy sits ($F_p$). It is often Rung 2 or Rung 3 rather than the bottom bar.
+* **The "Equal-Step Ladder" Rule (Zero Math Needed):**
+  * Unlike Fibonacci numbers (where gaps grow wider), a harmonic ladder adds the **exact same step ($F_0$)** every time you climb one rung—just like evenly spaced rungs on a wooden ladder:
+    * **Rung 1 ($F_0$):** `1.6 kHz` *(bottom bar)*
+    * **Rung 2 ($2\times$):** `1.6 + 1.6 = 3.2 kHz`
+    * **Rung 3 ($3\times$):** `3.2 + 1.6 = 4.8 kHz`
+    * **Rung 4 ($4\times$):** `4.8 + 1.6 = 6.4 kHz`
+  * **Visual Ruler Trick for Missing Bottom Bars:** Sometimes a bird's throat resonates so strongly at Rung 2 (`3.2 kHz`) that Rung 1 (`1.6 kHz`) is too faint to see. Measure the vertical gap between any two adjacent rungs (`4.8 - 3.2 = 1.6 kHz`) and step down by that same gap (`3.2 - 1.6 = 1.6 kHz`) to find the hidden $F_0$.
+
+---
+
+### 3. The Fuzzy Vertical Smudge or Needle (Broadband / Noisy Call)
+* **What it looks like:** A vertical spike, click, rasp, or fuzzy cloud with no clear horizontal rungs.
+* **Examples:** Sharp `"tcheck"` alarm scolds, harsh jay screeches, dry chat clicks.
+* **How to read it:**
+  * **Skip $F_0$:** Because there is no clear tonal pitch, we do not measure $F_0$.
+  * **Measure $F_p$ only:** Find the brightest/darkest core inside the vertical smudge—that frequency band is your Peak Frequency ($F_p$).
+
+---
+
+## 5. Standard Notation & Spreadsheet Formatting
 
 * **Use an en-dash (`–`) for ranges**, never a tilde (`~`, which denotes approximation).
 * **Keep units (`kHz`) and decimal places consistent.**
@@ -113,7 +153,7 @@ Because each step adds `1 × F₀`, **the vertical gap between adjacent simultan
 
 ---
 
-## 5. Sources & Verification Bibliography
+## 6. Sources & Verification Bibliography
 
 All fundamental frequency (`F₀`), peak frequency (`Fₚ`), bandwidth, and harmonic structure entries in the **Species Frequency & Harmonics Reference** table are synthesized from verified regional audio archives, East Asian ornithological handbooks, and peer-reviewed bioacoustic literature.
 
