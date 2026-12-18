@@ -97,9 +97,19 @@ Because each step adds `1 × F₀`, **the vertical gap between adjacent simultan
 
 ---
 
-## 4. Quick Field Guide: How to Spot $F_0$ vs. $F_p$ (Single Line vs. Ladder)
+## 4. Quick Field Guide: How to Spot $F_0$, $F_p$, and Dominant Energy
 
-When reading a bird spectrogram, you will run into three basic visual shapes. Use these rules to find the **Fundamental Frequency ($F_0$)** and **Peak Frequency ($F_p$)** without doing complicated math.
+When reading a bird spectrogram, you will run into three basic visual shapes. Use these rules to find the **Fundamental Frequency ($F_0$)**, **Peak Frequency ($F_p$)**, and **Dominant Energy** without doing complicated math.
+
+### The Core Difference: $F_p$ vs. Dominant Energy
+* **Peak Frequency ($F_p$):** *"At what kHz is the ink darkest?"* A single kHz reading of the loudest spot—works for every sound (whistles, ladders, and raspy smears).
+* **Dominant Energy:** *"Which part of the sound holds that darkest ink?"* Tells you whether $F_p$ sits on the bottom rung ($F_0$), on an upper ladder rung ($2\times / 3\times$), or inside a raspy smudge.
+
+| Sound Type | What You See on Screen | Does $F_0$ Exist? | Dominant Energy *(Where is the darkest ink?)* | Peak Frequency $F_p$ *(What kHz?)* |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Single Clean Line** *(Pure whistle)* | One lone trace (no stacked bars above it) | **Yes** (that single line is $F_0$, moving up/down across phrase parts) | **Concentrated in $F_0$** *(100% of energy sits on that lone line)* | The darkest kHz point along that line |
+| **2. Harmonic Ladder** *(Stacked rungs)* | Multiple parallel bars stacked vertically ($F_0, 2\times, 3\times$) | **Yes** (the lowest bottom rung is $F_0$) | **Concentrated in $F_0$** *(if bottom rung is darkest)* **OR shifted to $2\times/3\times$** *(if an upper rung is darkest)* | The kHz value of whichever rung is darkest |
+| **3. Fuzzy Smudge / Needle** *(Raspy/broadband)* | Vertical spike, click, or fuzzy cloud (no rungs) | **No** (no tonal pitch, so skip $F_0$) | **Broadband spread** *(energy smeared across a vertical band—never $F_0$)* | The single darkest core inside the smudge |
 
 ---
 
@@ -108,7 +118,8 @@ When reading a bird spectrogram, you will run into three basic visual shapes. Us
 * **Examples:** *Phylloscopus soror* (Alström's Warbler), *Brachypteryx leucophris* (Lesser Shortwing song).
 * **How to read it:**
   * **Bottom line = $F_0$:** Even when there is no ladder above it, that single visible trace *is* the fundamental frequency ($F_0$). The bird's vocal tract simply filtered out the upper overtones.
-  * **$F_0 = F_p$:** Because 100% of the sound energy sits in that single trace, the fundamental frequency and peak frequency are the exact same number.
+  * **Moving pitch across phrases:** As the bird changes pitch from note to note inside a song phrase, $F_0$ moves up and down with it (recorded as `F₀ range min–max kHz`).
+  * **Dominant Energy & $F_p$:** Because 100% of the sound energy sits in that single trace, energy is always **concentrated in $F_0$**, and $F_0 = F_p$.
 
 ---
 
@@ -117,7 +128,7 @@ When reading a bird spectrogram, you will run into three basic visual shapes. Us
 * **Examples:** *Urocissa erythroryncha* (Red-billed Blue Magpie), *Phasianus colchicus* (Ring-necked Pheasant), crows, and pigeons.
 * **How to read it:**
   * **Bottom rung = $F_0$:** The lowest bar in the stack is always $F_0$.
-  * **Brightest/darkest rung = $F_p$:** Look for the rung that glows brightest (or looks darkest on a white background)—that is where the loudest energy sits ($F_p$). It is often Rung 2 or Rung 3 rather than the bottom bar.
+  * **Darkest rung = $F_p$ & Dominant Energy:** Look for the rung that looks darkest (or glows brightest on a dark background). If the bottom bar is darkest, Dominant Energy is **concentrated in $F_0$**; if Rung 2 or Rung 3 is darkest, Dominant Energy has **shifted to $2\times$ or $3\times$**, and that rung's kHz value is $F_p$.
 * **The "Equal-Step Ladder" Rule (Zero Math Needed):**
   * Unlike Fibonacci numbers (where gaps grow wider), a harmonic ladder adds the **exact same step ($F_0$)** every time you climb one rung—just like evenly spaced rungs on a wooden ladder:
     * **Rung 1 ($F_0$):** `1.6 kHz` *(bottom bar)*
@@ -132,8 +143,9 @@ When reading a bird spectrogram, you will run into three basic visual shapes. Us
 * **What it looks like:** A vertical spike, click, rasp, or fuzzy cloud with no clear horizontal rungs.
 * **Examples:** Sharp `"tcheck"` alarm scolds, harsh jay screeches, dry chat clicks.
 * **How to read it:**
-  * **Skip $F_0$:** Because there is no clear tonal pitch, we do not measure $F_0$.
-  * **Measure $F_p$ only:** Find the brightest/darkest core inside the vertical smudge—that frequency band is your Peak Frequency ($F_p$).
+  * **Skip $F_0$ completely:** Because there is no clear tonal pitch, $F_0$ does not exist—never describe a broadband smear as "concentrated in $F_0$."
+  * **Measure $F_p$ only:** Find the single darkest core inside the vertical smudge—that frequency value is your Peak Frequency ($F_p$).
+
 
 ---
 
