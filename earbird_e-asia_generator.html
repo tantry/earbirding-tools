@@ -110,6 +110,77 @@
         btn.style.backgroundColor = "#4CAF50";
     }
 
+    function normalizeMediaUrl(u) {
+        u = (u || "").trim();
+        if (!u) return "";
+        if (/^https?:\/\//i.test(u)) return u;
+        if (u.startsWith("//")) return "https:" + u;
+        return "https:" + u;
+    }
+
+    function normalizeDate(str) {
+        str = (str || "").trim();
+        if (!str) return "";
+        if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+        var months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+        var m;
+        m = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+        if (m) return m[1] + "-" + m[2].padStart(2,"0") + "-" + m[3].padStart(2,"0");
+        m = str.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(\d{4})$/);
+        if (m) {
+            var mo = months[m[2].slice(0,3).toLowerCase()];
+            if (mo) return m[3] + "-" + String(mo).padStart(2,"0") + "-" + m[1].padStart(2,"0");
+        }
+        m = str.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/);
+        if (m) {
+            var mo2 = months[m[1].slice(0,3).toLowerCase()];
+            if (mo2) return m[3] + "-" + String(mo2).padStart(2,"0") + "-" + m[2].padStart(2,"0");
+        }
+        m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (m) {
+            var a = parseInt(m[1],10), b = parseInt(m[2],10);
+            var mo3, day3;
+            if (a > 12) { day3 = a; mo3 = b; }
+            else { mo3 = a; day3 = b; }
+            if (mo3 >= 1 && mo3 <= 12 && day3 >= 1 && day3 <= 31) {
+                return m[3] + "-" + String(mo3).padStart(2,"0") + "-" + String(day3).padStart(2,"0");
+            }
+        }
+        var d = new Date(str);
+        if (!isNaN(d.getTime())) {
+            return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+        }
+        return str;
+    }
+
+    function buildCredit(location, recordist, date) {
+        location = (location || "").trim();
+        recordist = (recordist || "").trim();
+        date = normalizeDate(date);
+        var pd = [];
+        if (recordist) pd.push(recordist);
+        if (date) pd.push(date);
+        var pdStr = pd.join(", ");
+        if (location && pdStr) return location + " — " + pdStr;
+        if (location) return location;
+        return pdStr;
+    }
+
+    function buildCreditLine(url, id, species, sci, location, recordist, date) {
+        var spParts = [];
+        if (species) spParts.push("<b>" + species + "</b>");
+        if (sci) spParts.push("<i>(" + sci + ")</i>");
+        var spStr = spParts.join(" ");
+        var credit = buildCredit(location, recordist, date);
+        var line = "<a href=\"" + url + "\">" + id + "</a>:";
+        if (spStr) line += " " + spStr;
+        if (credit) {
+            if (spStr) line += " | " + credit;
+            else line += " " + credit;
+        }
+        return line;
+    }
+
     async function fetchXCData() {
         var rawInput = document.getElementById('xcId').value.trim();
         var apiKey = document.getElementById('xcApiKey').value.trim();
@@ -131,8 +202,8 @@
             var data = await res.json();
             if (data.recordings && data.recordings.length > 0) {
                 var r = data.recordings[0];
-		var medSono = (r.sono && r.sono.med) ? r.sono.med : "";
-		document.getElementById('xcImgUrl').value = medSono ? (medSono.startsWith("http") ? medSono : "https:" + medSono) : "";
+                var medSono = (r.sono && r.sono.med) ? r.sono.med : "";
+                document.getElementById('xcImgUrl').value = normalizeMediaUrl(medSono);
                 document.getElementById('xcLocation').value = [r.loc, r.cnt].filter(Boolean).join(", ");
                 document.getElementById('xcRecordist').value = r.rec || "";
                 document.getElementById('xcDate').value = r.date || "";
@@ -151,12 +222,15 @@
         var v = function(id) { return document.getElementById(id).value.trim(); };
         var html = "This identification was made after comparison of spectrogram features and auditory assessment against reference recordings including:<br><br>\n";
 
+        var blocks = [];
         if (v('xcId')) {
-            html += "<figure>\n  <img src=\"" + v('xcImgUrl') + "\" alt=\"Spectrogram of " + v('xcId') + "\"><br>\n  <figcaption><a href=\"" + v('xcObsUrl') + "\">" + v('xcId') + "</a>: <b>" + v('speciesName') + "</b> <i>(" + v('sciName') + ")</i> recorded in " + v('xcLocation') + " by " + v('xcRecordist') + " on " + v('xcDate') + "</figcaption>\n</figure>\n";
+            blocks.push("<figure>\n  <img src=\"" + v('xcImgUrl') + "\" alt=\"Spectrogram of " + v('xcId') + "\"><br>\n  <figcaption>" + buildCreditLine(v('xcObsUrl'), v('xcId'), v('speciesName'), v('sciName'), v('xcLocation'), v('xcRecordist'), v('xcDate')) + "</figcaption>\n</figure>");
         }
         if (v('mlId')) {
-            html += "<p><a href=\"" + v('mlUrl') + "\">" + v('mlId') + "</a>: <b>" + v('speciesName') + "</b> <i>(" + v('sciName') + ")</i> recorded in " + v('mlLocation') + " by " + v('mlRecordist') + " on " + v('mlDate') + "</p>\n";
+            blocks.push("<p>" + buildCreditLine(v('mlUrl'), v('mlId'), v('speciesName'), v('sciName'), v('mlLocation'), v('mlRecordist'), v('mlDate')) + "</p>");
         }
+        html += blocks.join("<br>\n") + "\n";
+
         html += "<hr>\n<i>Others may interpret the spectrogram and recorded sounds differently.</i>";
         if (v('freqNote')) {
             html += "<p><b>Acoustic notes:</b> " + v('freqNote') + "</p>\n";
