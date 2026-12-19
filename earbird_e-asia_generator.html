@@ -55,11 +55,11 @@
     <input type="text" id="xcDate">
 
     <div class="section-header">Macaulay Library Data</div>
-    <label>ML ID:</label>
-    <input type="text" id="mlId">
-
     <label>ML Observation URL:</label>
     <input type="text" id="mlUrl">
+
+    <label>ML ID:</label>
+    <input type="text" id="mlId" placeholder="drop only the number at the end of the URL">
 
     <label>ML Location:</label>
     <input type="text" id="mlLocation">
@@ -116,6 +116,13 @@
         if (/^https?:\/\//i.test(u)) return u;
         if (u.startsWith("//")) return "https:" + u;
         return "https:" + u;
+    }
+
+    function normalizeMlId(id) {
+        id = (id || "").trim();
+        if (!id) return "";
+        if (/^ML/i.test(id)) return "ML" + id.slice(2);
+        return "ML" + id;
     }
 
     function normalizeDate(str) {
@@ -220,14 +227,15 @@
 
     async function generateHTML() {
         var v = function(id) { return document.getElementById(id).value.trim(); };
+        var mlId = normalizeMlId(v('mlId'));
         var html = "This identification was made after comparison of spectrogram features and auditory assessment against reference recordings including:<br><br>\n";
 
         var blocks = [];
         if (v('xcId')) {
             blocks.push("<figure>\n  <img src=\"" + v('xcImgUrl') + "\" alt=\"Spectrogram of " + v('xcId') + "\"><br>\n  <figcaption>" + buildCreditLine(v('xcObsUrl'), v('xcId'), v('speciesName'), v('sciName'), v('xcLocation'), v('xcRecordist'), v('xcDate')) + "</figcaption>\n</figure>");
         }
-        if (v('mlId')) {
-            blocks.push("<p>" + buildCreditLine(v('mlUrl'), v('mlId'), v('speciesName'), v('sciName'), v('mlLocation'), v('mlRecordist'), v('mlDate')) + "</p>");
+        if (mlId) {
+            blocks.push("<p>" + buildCreditLine(v('mlUrl'), mlId, v('speciesName'), v('sciName'), v('mlLocation'), v('mlRecordist'), v('mlDate')) + "</p>");
         }
         html += blocks.join("<br>\n") + "\n";
 
