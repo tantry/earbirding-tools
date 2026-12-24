@@ -129,8 +129,43 @@
         str = (str || "").trim();
         if (!str) return "";
         if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+
         var months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+        var ruMonths = {янв:1,фев:2,мар:3,апр:4,май:5,мая:5,июн:6,июл:7,авг:8,сен:9,окт:10,ноя:11,дек:12};
         var m;
+
+        // East Asian year-first: 2026년 12월 18일 / 2026年12月18日 / 2026년 12월
+        var ea = str.match(/^(?:(\d{4})\s*[년年]\s*)?(\d{1,2})\s*[월月]\s*(?:(\d{1,2})\s*[일日]\s*)?(?:(\d{4})\s*[년年]?)?$/);
+        if (ea) {
+            var y = ea[1] || ea[4];
+            var mo = parseInt(ea[2], 10);
+            var d = ea[3] ? parseInt(ea[3], 10) : null;
+            if (y && mo >= 1 && mo <= 12 && (!d || (d >= 1 && d <= 31))) {
+                return y + "-" + String(mo).padStart(2, "0") + (d ? "-" + String(d).padStart(2, "0") : "");
+            }
+        }
+        // East Asian day-first: 18일 12월 2026년 / 18日 12月 2026年
+        ea = str.match(/^(\d{1,2})\s*[일日]\s*(\d{1,2})\s*[월月]\s*(\d{4})\s*[년年]?$/);
+        if (ea) {
+            var d2 = parseInt(ea[1], 10), mo2 = parseInt(ea[2], 10), y2 = ea[3];
+            if (mo2 >= 1 && mo2 <= 12 && d2 >= 1 && d2 <= 31) {
+                return y2 + "-" + String(mo2).padStart(2, "0") + "-" + String(d2).padStart(2, "0");
+            }
+        }
+
+        // Russian day-first: 19 дек 1994 / 19 декабря 1994 / 19 дек. 1994
+        m = str.match(/^(\d{1,2})\s+([А-Яа-яЁё]{3,9})\.?\s+(\d{4})$/);
+        if (m) {
+            var ru = ruMonths[m[2].slice(0, 3).toLowerCase()];
+            if (ru) return m[3] + "-" + String(ru).padStart(2, "0") + "-" + m[1].padStart(2, "0");
+        }
+        // Russian month-first: дек 19, 1994 / декабря 19 1994
+        m = str.match(/^([А-Яа-яЁё]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/);
+        if (m) {
+            var ru2 = ruMonths[m[1].slice(0, 3).toLowerCase()];
+            if (ru2) return m[3] + "-" + String(ru2).padStart(2, "0") + "-" + m[2].padStart(2, "0");
+        }
+
         m = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
         if (m) return m[1] + "-" + m[2].padStart(2,"0") + "-" + m[3].padStart(2,"0");
         m = str.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(\d{4})$/);
