@@ -7,6 +7,10 @@
         .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
         input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; background-color: #f1f6fb; border: 1px solid #cfe0f5; border-radius: 4px; }
+        .checkbox-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; cursor: pointer; }
+        .checkbox-row label { margin: 0; cursor: pointer; font-size: 14px; color: #1a3b5d; }
+        .preview-box kbd { background-color: #f4f4f4; border: 1px solid #ccc; border-radius: 3px; padding: 2px 6px; font-size: 13px; }
         .btn-row { display: flex; gap: 10px; margin-top: 20px; }
         button { padding: 10px 20px; font-size: 16px; cursor: pointer; color: white; border: none; border-radius: 4px; }
         #genBtn { background-color: #4CAF50; flex: 3; }
@@ -80,6 +84,11 @@
     <label>Acoustic / Frequency Notes (Optional):</label>
     <input type="text" id="freqNote" placeholder="e.g., Fundamental ~4.2 kHz (3.8–4.6 kHz)">
 
+    <div class="checkbox-row">
+    <input type="checkbox" id="includeImages">
+    <label for="includeImages">Pertains to images too (default: audio only 🔊 ✔️)</label>
+    </div>
+    
     <div class="btn-row">
         <button type="button" id="genBtn" onclick="generateHTML()">Generate & Copy HTML</button>
         <button type="button" id="clearBtn" onclick="clearAllFields()">Clear All Fields</button>
@@ -103,6 +112,7 @@
     function clearAllFields() {
         var ids = ['xcId','xcObsUrl','xcImgUrl','xcLocation','xcRecordist','xcDate','mlId','mlUrl','mlLocation','mlRecordist','mlDate','speciesName','sciName','freqNote','output'];
         ids.forEach(function(id) { document.getElementById(id).value = ''; });
+        document.getElementById('includeImages').checked = false;
         document.getElementById('fetchStatus').innerText = '';
         document.getElementById('preview').innerHTML = '<span style="color: #999; font-size: 13px;">Preview will appear here after you click Generate...</span>';
         var btn = document.getElementById('genBtn');
@@ -263,7 +273,11 @@
     async function generateHTML() {
         var v = function(id) { return document.getElementById(id).value.trim(); };
         var mlId = normalizeMlId(v('mlId'));
-        var html = "This identification was made after comparison of spectrogram features and auditory assessment against reference recordings including:<br><br>\n";
+        var includeImages = document.getElementById('includeImages').checked;
+        var mediaBadge = includeImages
+            ? "<kbd>🔊 ✔️</kbd> <kbd>📷 ✔️</kbd> This ID suggestion pertains to both the audio and image"
+            : "<kbd>🔊 ✔️</kbd> This ID suggestion pertains to the audio only";
+        var html = mediaBadge + ", based on spectrogram features and auditory assessment against reference recordings including:<br><br>\n";
 
         var blocks = [];
         if (v('xcId')) {
