@@ -84,7 +84,7 @@
     <label>Scientific Name:</label>
     <input type="text" id="sciName">
 
-    <div class="section-header">Soundscape Notes (Optional)</div>
+    <div class="section-header">Soundscape Remarks (Optional)</div>
     <label>Primary Subject (Frequency / Structure):</label>
     <input type="text" id="primaryNote" placeholder="e.g., Cyanoderma ruficeps — clear H-shaped whistles centered at ~2.2 kHz">
 
@@ -108,7 +108,7 @@
 
     <div class="checkbox-row">
     <input type="checkbox" id="includeImages">
-    <label for="includeImages">Pertains to images too (default: audio only 🔊 ✔️)</label>
+    <label for="includeImages">ID suggestion pertains to images too (default: audio only 🔊 ✔️)</label>
     </div>
     
     <div class="btn-row">
@@ -312,7 +312,7 @@
 
         html += "<hr>\n<i>Others may interpret the spectrogram and recorded sounds differently.</i>";
         if (v('primaryNote')) {
-            html += "<p><b>Soundscape Notes:</b> " + v('primaryNote') + "</p>\n";
+            html += "<p><b>Soundscape Remarks:</b> " + v('primaryNote') + "</p>\n";
         }
         var addLines = [];
         for (var i = 1; i <= 4; i++) {
