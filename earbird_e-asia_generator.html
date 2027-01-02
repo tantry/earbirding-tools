@@ -11,6 +11,9 @@
         .checkbox-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; cursor: pointer; }
         .checkbox-row label { margin: 0; cursor: pointer; font-size: 14px; color: #1a3b5d; }
         .preview-box kbd { background-color: #f4f4f4; border: 1px solid #ccc; border-radius: 3px; padding: 2px 6px; font-size: 13px; }
+        .add-sp-row { display: flex; gap: 8px; margin-top: 6px; }
+        .add-sp-row input.sp-sci { flex: 1; font-style: italic; }
+        .add-sp-row input.sp-note { flex: 2; }
         .btn-row { display: flex; gap: 10px; margin-top: 20px; }
         button { padding: 10px 20px; font-size: 16px; cursor: pointer; color: white; border: none; border-radius: 4px; }
         #genBtn { background-color: #4CAF50; flex: 3; }
@@ -81,8 +84,27 @@
     <label>Scientific Name:</label>
     <input type="text" id="sciName">
 
-    <label>Acoustic / Frequency Notes (Optional):</label>
-    <input type="text" id="freqNote" placeholder="e.g., Fundamental ~4.2 kHz (3.8–4.6 kHz)">
+    <div class="section-header">Soundscape Notes (Optional)</div>
+    <label>Primary Subject (Frequency / Structure):</label>
+    <input type="text" id="primaryNote" placeholder="e.g., Cyanoderma ruficeps — clear H-shaped whistles centered at ~2.2 kHz">
+
+    <label>Additional Species Heard (Binomial auto-italicized + Frequency/Notes):</label>
+    <div class="add-sp-row">
+        <input type="text" id="addSci1" class="sp-sci" placeholder="e.g., Parus cinereus">
+        <input type="text" id="addNote1" class="sp-note" placeholder="e.g., ~3.2 kHz and 5.0–8.0 kHz (two-note strophe)">
+    </div>
+    <div class="add-sp-row">
+        <input type="text" id="addSci2" class="sp-sci" placeholder="e.g., Schoeniparus brunneus">
+        <input type="text" id="addNote2" class="sp-note" placeholder="e.g., ~2.5–4.5 kHz">
+    </div>
+    <div class="add-sp-row">
+        <input type="text" id="addSci3" class="sp-sci" placeholder="e.g., Pycnonotus sinensis">
+        <input type="text" id="addNote3" class="sp-note" placeholder="e.g., ~1.8–4.2 kHz">
+    </div>
+    <div class="add-sp-row">
+        <input type="text" id="addSci4" class="sp-sci" placeholder="Scientific name 4">
+        <input type="text" id="addNote4" class="sp-note" placeholder="Frequency / notes 4">
+    </div>
 
     <div class="checkbox-row">
     <input type="checkbox" id="includeImages">
@@ -110,7 +132,7 @@
     };
 
     function clearAllFields() {
-        var ids = ['xcId','xcObsUrl','xcImgUrl','xcLocation','xcRecordist','xcDate','mlId','mlUrl','mlLocation','mlRecordist','mlDate','speciesName','sciName','freqNote','output'];
+        var ids = ['xcId','xcObsUrl','xcImgUrl','xcLocation','xcRecordist','xcDate','mlId','mlUrl','mlLocation','mlRecordist','mlDate','speciesName','sciName','primaryNote','addSci1','addNote1','addSci2','addNote2','addSci3','addNote3','addSci4','addNote4','output'];
         ids.forEach(function(id) { document.getElementById(id).value = ''; });
         document.getElementById('includeImages').checked = false;
         document.getElementById('fetchStatus').innerText = '';
@@ -221,7 +243,7 @@
     function buildCreditLine(url, id, species, sci, location, recordist, date) {
         var spParts = [];
         if (species) spParts.push("<b>" + species + "</b>");
-        if (sci) spParts.push("<i>(" + sci + ")</i>");
+        if (sci) spParts.push("(<i>" + sci + "</i>)");
         var spStr = spParts.join(" ");
         var credit = buildCredit(location, recordist, date);
         var line = "<a href=\"" + url + "\">" + id + "</a>:";
@@ -289,8 +311,23 @@
         html += blocks.join("<br>\n") + "\n";
 
         html += "<hr>\n<i>Others may interpret the spectrogram and recorded sounds differently.</i>";
-        if (v('freqNote')) {
-            html += "<p><b>Acoustic notes:</b> " + v('freqNote') + "</p>\n";
+        if (v('primaryNote')) {
+            html += "<p><b>Primary subject:</b> " + v('primaryNote') + "</p>\n";
+        }
+        var addLines = [];
+        for (var i = 1; i <= 4; i++) {
+            var s = v('addSci' + i);
+            var n = v('addNote' + i);
+            if (s || n) {
+                var line = "- ";
+                if (s && n) line += "<i>" + s + "</i>: " + n;
+                else if (s) line += "<i>" + s + "</i>";
+                else line += n;
+                addLines.push(line);
+            }
+        }
+        if (addLines.length > 0) {
+            html += "<p>Additional species:<br>" + addLines.join("<br>") + "</p>\n";
         }
 
         var out = document.getElementById('output');
